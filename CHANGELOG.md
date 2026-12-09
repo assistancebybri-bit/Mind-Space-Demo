@@ -1,6 +1,7 @@
 # Changelog
 
 ## December 2026
+- **Mind Space 2.0**: bold, modern tech look; five "rooms" (Today, Me, Grow, Home, Sanctuary); morning ritual, focus mode and evening wind-down; a growth garden; a talk-to-it command bar.
 - **Chakra activation**: 77 affirmations across the seven chakras, and a guided root-to-crown flow with breath cues and mantras.
 - **Vedic astrology**: sidereal chart (North Indian style), nakshatras, today's panchang, Vimshottari dasha timeline, Sade Sati.
 - **Astrology 2.0**: detailed moon card (phase, illumination, rise/set, distance), retrogrades and upcoming stations, houses, natal chart wheel, today's aspects.

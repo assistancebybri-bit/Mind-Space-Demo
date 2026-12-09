@@ -918,6 +918,46 @@ html.dark.look-tech .heart{color:#C9BEFF}
 html.dark.look-tech a.small,html.dark.look-tech .maillink{color:#C9BEFF}
 html.look-tech main{background-image:radial-gradient(520px 320px at 100% -60px,rgba(91,63,224,.10),transparent 70%)}
 html.dark.look-tech main{background-color:#0B0B10;background-image:radial-gradient(520px 320px at 100% -60px,rgba(124,92,255,.16),transparent 70%)}
+/* ===== 2.0 rooms + rituals ===== */
+html.look-tech .navgroup{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:0;text-transform:none;color:#F3F1EC;opacity:.95;margin-top:14px}
+.ritual{position:relative;overflow:hidden}
+.ritual::before{content:"";position:absolute;right:-80px;top:-90px;width:240px;height:240px;border-radius:50%;pointer-events:none;opacity:.55}
+.ritual.r-morning::before{background:radial-gradient(circle,rgba(255,122,89,.55),rgba(255,122,89,0) 70%)}
+.ritual.r-day::before{background:radial-gradient(circle,rgba(215,255,92,.45),rgba(215,255,92,0) 70%)}
+.ritual.r-evening::before{background:radial-gradient(circle,rgba(124,92,255,.5),rgba(124,92,255,0) 70%)}
+.ritual>*{position:relative}
+.rmodes{display:flex;gap:4px;background:#F1EEE8;border-radius:12px;padding:3px}
+.rmode{border:0;background:transparent;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--muted);min-height:34px}
+.rmode.on{background:#0E0E12;color:#D7FF5C}
+.rsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin:14px 0 12px}
+.rstep{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:transparent;border-radius:14px;padding:9px 12px;font-size:13px;font-weight:600;text-align:left;color:var(--ink);min-height:48px}
+.rstep .mono{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.rstep.on{border-color:#0E0E12;background:#0E0E12;color:#F3F1EC}
+.rstep.on .mono{color:#D7FF5C}
+.rstep.done .mono{color:#1FA67A}
+.rstep.on.done .mono{color:#D7FF5C}
+.rq{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin:2px 0 10px}
+.rmoods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rmoods.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rmood{min-height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px;color:var(--ink)}
+.rmood.on{background:#D7FF5C;border-color:#D7FF5C;color:#0E0E12}
+.rcard{display:flex;flex-direction:column;gap:6px;border-radius:18px;padding:16px;background:var(--chc);color:#fff}
+.rcard .mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;opacity:.9}
+.rcard b{font-family:'Space Grotesk',sans-serif;font-size:21px;line-height:1.25}
+.rcard .small{opacity:.92}
+.rcheck{width:22px;height:22px;border-radius:7px;border:2px solid var(--ink);background:transparent;flex:none;margin-top:1px;padding:0}
+.rcheck:hover{background:#D7FF5C}
+html.look-tech.tod-morning main{background-image:radial-gradient(560px 340px at 100% -60px,rgba(255,122,89,.14),transparent 70%)}
+html.look-tech.tod-day main{background-image:radial-gradient(560px 340px at 100% -60px,rgba(215,255,92,.14),transparent 70%)}
+html.look-tech.tod-evening main{background-image:radial-gradient(560px 340px at 100% -60px,rgba(124,92,255,.16),transparent 70%)}
+html.dark.look-tech .rmodes{background:#23213A}
+html.dark.look-tech .rmode.on{background:#D7FF5C;color:#0E0E12}
+html.dark.look-tech .rmood{background:#23213A;border-color:#2A2846;color:#F3F1EC}
+html.dark.look-tech .rmood.on{background:#D7FF5C;color:#0E0E12}
+html.dark.look-tech .rstep.on{background:#D7FF5C;border-color:#D7FF5C;color:#0E0E12}
+html.dark.look-tech .rstep.on .mono{color:#0E0E12}
+html.dark.look-tech .rcheck{border-color:#F3F1EC}
+@media (max-width:640px){.rmodes .rmode{padding:7px 9px}.rsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.ritual .row:first-child{flex-wrap:wrap}}
 /* ===== debug pass fixes ===== */
 /* speed: let the browser skip laying out cards that are off screen */
 .grid>.card{content-visibility:auto;contain-intrinsic-size:auto 320px}
@@ -4605,6 +4645,104 @@ document.addEventListener("click",function(e){
   var el=e.target.closest('[data-a="look"]'); if(!el) return;
   e.preventDefault(); setLook(el.dataset.v); render();
 });
+
+/* ===================== MIND SPACE 2.0 — ROOMS + TIME-OF-DAY ===================== */
+var CLASSIC_GROUPS=JSON.parse(JSON.stringify(NAV_GROUPS));
+var ROOMS=[
+  ["☀️ Today",["home","todos","calendar","focus","habits","weekly","inbox"]],
+  ["🌙 Me",["mood","cycle","astro","notes","vision"]],
+  ["🌱 Grow",["jobs","school","study","edu","books","vault","wins","levels","reports","recap"]],
+  ["🏡 Home",["money","meals","family","benefits"]],
+  ["🕊️ Sanctuary",["inspo","music"]]
+];
+function roomGroups(){
+  var have={}; NAV.forEach(function(n){ have[n[0]]=1; });
+  var used={}, out=ROOMS.map(function(r){ var ids=r[1].filter(function(k){ return have[k]&&!used[k]&&(used[k]=1); }); return [r[0],ids]; });
+  var rest=NAV.map(function(n){return n[0];}).filter(function(k){ return !used[k]; });
+  out.push(["More",rest]);
+  return out.filter(function(g){ return g[1].length; });
+}
+function applyRooms(){ NAV_GROUPS=techOn()?roomGroups():JSON.parse(JSON.stringify(CLASSIC_GROUPS)); }
+applyRooms();
+var _setLookRooms=setLook; setLook=function(l){ _setLookRooms(l); applyRooms(); };
+
+/* ---------- time of day ---------- */
+function autoTod(){ var h=new Date().getHours(); return h>=4&&h<11?"morning":h>=11&&h<18?"day":"evening"; }
+function curTod(){ return ui.tod||autoTod(); }
+function applyTod(){ var h=document.documentElement; ["morning","day","evening"].forEach(function(t){ h.classList.toggle("tod-"+t, techOn()&&curTod()===t); }); }
+if(!S.reflect) S.reflect={};
+function todaysChakra(){ var i=dayIndex(7,3), c=CHAKRAS[i]; return {c:c, a:c.a[dayIndex(c.a.length,11)]}; }
+function topOpen(n){ return S.todos.filter(function(x){return !x.done;}).sort(function(a,b){return (a.due||"9")<(b.due||"9")?-1:1;}).slice(0,n); }
+function ritualCard(){
+  var mode=curTod(), t=todayStr(), step=ui.rStep||0, steps, body="", done=[];
+  var modeTabs='<div class="rmodes">'+[["morning","Morning"],["day","Day"],["evening","Evening"]].map(function(m){ return '<button class="rmode'+(mode===m[0]?' on':'')+'" data-a="r-mode" data-v="'+m[0]+'">'+m[1]+'</button>'; }).join("")+'</div>';
+  if(mode==="morning"){
+    var md=moodFor(t), hasInt=S.intention&&S.intention.date===t&&S.intention.text, tc=todaysChakra(), top=topOpen(3);
+    steps=["Check in","Intention","Today's card","Top 3"];
+    done=[!!md, !!hasInt, !!(S.reflect[t]&&S.reflect[t].card), top.length===0||top.every(function(x){return x.done;})];
+    if(step===0) body='<div class="rq">How are you arriving today?</div><div class="rmoods">'+["Heavy","Low","Okay","Good","Lit"].map(function(l,i){ return '<button class="rmood'+(md&&md.mood===i+1?' on':'')+'" data-a="r-mood" data-v="'+(i+1)+'">'+l+'</button>'; }).join("")+'</div>';
+    if(step===1) body='<div class="rq">One intention for today</div><form data-f="r-int" class="row" style="flex-wrap:nowrap"><input type="text" name="text" class="grow" placeholder="e.g. Finish strong and protect my evening" value="'+esc(hasInt?S.intention.text:"")+'"><button class="btn">Set</button></form>';
+    if(step===2) body='<div class="rcard" style="--chc:'+tc.c.c+'"><span class="mono">TODAY\'S CARD · '+tc.c.n.toUpperCase()+' CHAKRA</span><b>'+esc(tc.a)+'</b><span class="small">Breathe into your '+tc.c.loc+'. Say '+tc.c.bija+' three times.</span></div><button class="btn sage sm" data-a="r-card" style="margin-top:10px">'+(done[2]?'✓ Received':'I received it')+'</button>';
+    if(step===3) body='<div class="rq">Your top 3</div>'+(top.length?'<ul class="list">'+top.map(function(x){ return '<li class="item"><button class="rcheck" data-a="r-todo" data-id="'+x.id+'" aria-label="Mark done"></button><div class="txt">'+esc(x.text)+(x.due?' <span class="pill">'+fmt(x.due)+'</span>':'')+'</div></li>'; }).join("")+'</ul>':'<div class="empty">Nothing open. Enjoy the space. ✨</div>');
+  } else if(mode==="day"){
+    var nx=topOpen(3);
+    steps=null;
+    body='<div class="rq">Focus mode</div>'+(nx.length?'<ul class="list">'+nx.map(function(x){ return '<li class="item"><button class="rcheck" data-a="r-todo" data-id="'+x.id+'" aria-label="Mark done"></button><div class="txt">'+esc(x.text)+'</div></li>'; }).join("")+'</ul>':'<div class="empty">All clear. Pick something that moves a goal forward.</div>')+
+      '<button class="btn" data-a="go" data-v="focus" style="margin-top:10px">Start a 25-min focus</button>';
+  } else {
+    var rf=S.reflect[t]||{}, tom=addDays(t,1), tl=S.todos.filter(function(x){return !x.done&&x.due===tom;});
+    var gToday=(S.gratitude||[]).filter(function(g){return g.date===t;});
+    steps=["Gratitude","Reflect","Tomorrow"];
+    done=[gToday.length>0, !!rf.feel, tl.length>0];
+    if(step===0) body='<div class="rq">3 things I\'m grateful for</div>'+(gToday.length?'<ul class="list">'+gToday.map(function(g){return '<li class="item"><div class="txt">💜 '+esc(g.text)+'</div></li>';}).join("")+'</ul>':'')+
+      '<form data-f="r-grat" class="stack" style="gap:8px"><input type="text" name="g1" placeholder="01 · something that made me smile"><input type="text" name="g2" placeholder="02 · something that went right"><input type="text" name="g3" placeholder="03 · something about me"><button class="btn">Save</button></form>';
+    if(step===1) body='<div class="rq">How did today feel?</div><div class="rmoods three">'+["Heavy","Steady","Proud"].map(function(l){ return '<button class="rmood'+(rf.feel===l?' on':'')+'" data-a="r-feel" data-v="'+l+'">'+l+'</button>'; }).join("")+'</div>'+
+      '<form data-f="r-line" class="row" style="flex-wrap:nowrap;margin-top:10px"><input type="text" name="line" class="grow" placeholder="One line about today…" value="'+esc(rf.line||"")+'"><button class="btn">Save</button></form>';
+    if(step===2) body='<div class="rq">Tomorrow\'s top 3</div>'+(tl.length?'<ul class="list">'+tl.map(function(x){return '<li class="item"><div class="txt">'+esc(x.text)+'</div></li>';}).join("")+'</ul>':'')+
+      (tl.length<3?'<form data-f="r-tom" class="row" style="flex-wrap:nowrap"><input type="text" name="text" class="grow" placeholder="+ add one for tomorrow"><button class="btn">Add</button></form>':'<div class="small muted">Set. Rest well. 🌙</div>');
+  }
+  var stepper=steps?'<div class="rsteps">'+steps.map(function(s,i){ return '<button class="rstep'+(i===step?' on':'')+(done[i]?' done':'')+'" data-a="r-step" data-v="'+i+'"><span class="mono">'+(done[i]?'✓':'0'+(i+1))+'</span>'+s+'</button>'; }).join("")+'</div>':'';
+  var nd=done.filter(Boolean).length;
+  var title={morning:"Morning ritual",day:"Your day",evening:"Wind-down"}[mode];
+  var sub=steps?nd+'/'+steps.length+' DONE':'STAY IN FLOW';
+  return '<div class="card span-12 ritual r-'+mode+'"><div class="row" style="justify-content:space-between;align-items:center;gap:10px"><div><h2 style="margin:0">'+title+'</h2><span class="mono small muted">'+sub+'</span></div>'+modeTabs+'</div>'+stepper+'<div class="rbody">'+body+'</div></div>';
+}
+var _homeRooms=VIEWS.home;
+VIEWS.home=function(){
+  applyTod();
+  var h=_homeRooms();
+  if(!techOn()) return h;
+  var k=h.indexOf('<div class="grid" style="margin-bottom:18px">');
+  var add='<div class="grid" style="margin-bottom:18px">'+ritualCard()+'</div>';
+  return k>=0? h.slice(0,k)+add+h.slice(k) : add+h;
+};
+function rNext(n){ if(ui.rStep==null) ui.rStep=0; if(ui.rStep<n-1) ui.rStep++; }
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-a]"); if(!el) return;
+  var a=el.dataset.a, v=el.dataset.v, t=todayStr();
+  if(a.indexOf("r-")!==0) return;
+  e.preventDefault();
+  switch(a){
+    case "r-mode": ui.tod=v; ui.rStep=0; applyTod(); break;
+    case "r-step": ui.rStep=+v; break;
+    case "r-mood": var m=moodFor(t); if(m) m.mood=+v; else S.moods.push({date:t,mood:+v,note:"",energy:""}); rNext(4); save(); break;
+    case "r-card": if(!S.reflect[t]) S.reflect[t]={}; S.reflect[t].card=true; rNext(4); save(); break;
+    case "r-todo": var x=S.todos.filter(function(y){return y.id===el.dataset.id;})[0]; if(x){ x.done=true; x.doneDate=t; } save(); break;
+    case "r-feel": if(!S.reflect[t]) S.reflect[t]={}; S.reflect[t].feel=v; save(); break;
+    default: return;
+  }
+  render();
+});
+document.addEventListener("submit",function(e){
+  var f=e.target; if(!f||!f.dataset||!/^r-/.test(f.dataset.f||"")) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  var t=todayStr(), k=f.dataset.f;
+  if(k==="r-int"){ var tx=(f.text.value||"").trim(); if(tx){ S.intention={date:t,text:tx}; rNext(4); } }
+  if(k==="r-grat"){ ["g1","g2","g3"].forEach(function(n){ var g=(f[n].value||"").trim(); if(g) S.gratitude.push({id:uid(),text:g,date:t}); }); rNext(3); }
+  if(k==="r-line"){ if(!S.reflect[t]) S.reflect[t]={}; S.reflect[t].line=(f.line.value||"").trim(); rNext(3); }
+  if(k==="r-tom"){ var tt=(f.text.value||"").trim(); if(tt) S.todos.push({id:uid(),text:tt,done:false,due:addDays(t,1),tag:"",created:t}); }
+  save(); render();
+},true);
 
 var LAST_VIEW="";
 function render(){
