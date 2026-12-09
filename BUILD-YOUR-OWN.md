@@ -65,7 +65,7 @@ Answer Claude's questions honestly. There's no wrong answer, because it's your s
 
 **Things to know about the free version:**
 - **You may hit the usage limit mid-build.** Building and fixing an app uses a lot of messages, especially in long chats. When you run out, you'll have to wait for it to reset (every 5 hours) before you can keep going. Your work stays saved.
-- **Big rebuilds take longer.** Every change sends your whole app back and forth, so a large dashboard uses up your limit faster.
+- **Bigger apps use more.** The larger your dashboard gets, the more each change uses, so you reach the limit faster.
 - **No scheduled tasks**, so features like an automatic morning summary email need a paid plan.
 
 **Consider Pro for the best experience** if you:
@@ -74,7 +74,7 @@ Answer Claude's questions honestly. There's no wrong answer, because it's your s
 - want automations like a daily summary email, or
 - plan to keep improving it every week like I do.
 
-I started on Free and switched to Pro once my Mind Space grew and I was building almost every day. You can cancel anytime, so it's easy to try Pro for a month while you build and switch back after.
+I started on Free and switched to a paid plan once my Mind Space grew and I was building almost every day. You can cancel anytime, so it's easy to try Pro for a month while you build and switch back after.
 
 **Tips to stretch the free version:**
 - Start a **new chat** for big new features instead of making one chat super long (long chats use your limit faster).
