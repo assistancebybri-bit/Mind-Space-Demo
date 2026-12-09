@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mind Space Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style id="app-style">
 :root{
   --olive:#3A3F2E; --olive-2:#454B37; --olive-3:#525A42;
@@ -782,6 +782,142 @@ html.dark .ad,html.dark .dp-row,html.dark .dp-tips{background:rgba(255,255,255,.
 html.dark .chbtn:hover{background:rgba(255,255,255,.06)}
 html.dark .chdot{box-shadow:0 0 0 2px rgba(0,0,0,.4)}
 @media (max-width:640px){.chrow{grid-template-columns:repeat(4,1fr)}.chbtn{font-size:11px}}
+/* ===== Mind Space 2.0 look ===== */
+html.look-tech{--ink:#0E0E12;--muted:#5E5B6B;--line:#E4E1DA;--radius:22px;--g-off:#ECEAE4}
+html.look-tech body{font-family:Inter,system-ui,sans-serif;letter-spacing:-.005em}
+html.look-tech h1,html.look-tech h2,html.look-tech h3,html.look-tech .brand,html.look-tech .big,html.look-tech .stat b,html.look-tech .inspo-text,html.look-tech [style*="Fraunces"]{font-family:'Space Grotesk',Inter,sans-serif!important;font-weight:700;letter-spacing:-.02em}
+html.look-tech [style*="Caveat"],html.look-tech .handwrite,html.look-tech .tb-brand{font-family:'JetBrains Mono',monospace!important}
+html.look-tech .mono{font-family:'JetBrains Mono',monospace}
+html.look-tech .top h1{font-size:38px;color:var(--ink);letter-spacing:-.04em}
+html.look-tech .top .date{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+html.look-tech .card{border:0;box-shadow:0 1px 0 rgba(14,14,18,.04),0 10px 28px rgba(14,14,18,.06)}
+html.look-tech .card h2{font-size:20px}
+html.look-tech .hero{background:#0E0E12;color:#F3F1EC}
+html.look-tech .hero h2{color:#F3F1EC}
+html.look-tech .hero .label,html.look-tech .label{font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
+html.look-tech .hero .label{color:var(--sage)}
+html.look-tech .btn{border-radius:14px}
+html.look-tech .btn.sage{background:var(--sage);color:#0E0E12}
+html.look-tech .btn.ghost{color:var(--ink);border-color:#D9D5CC}
+html.look-tech .tab{background:#fff;border:1px solid var(--line);font-weight:600}
+html.look-tech .tab.on{background:#0E0E12;color:var(--sage);border-color:#0E0E12}
+html.look-tech .chip.on{background:var(--sage);border-color:var(--sage);color:#0E0E12}
+html.look-tech .pill{font-family:'JetBrains Mono',monospace;font-size:11px;background:#F1EEE8;color:#3A3946}
+html.look-tech .navbtn.on{background:var(--sage);color:#0E0E12}
+html.look-tech .tb-brand{color:var(--sage);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:560px){html.look-tech .tb-brand{display:none}}
+html.look-tech .tb-title{min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:-.03em}
+html.look-tech .stat b{color:var(--ink)}
+html.look-tech .empty{font-style:normal}
+html.look-tech input,html.look-tech select,html.look-tech textarea{border-radius:12px}
+/* command bar + garden */
+.cmdbar{display:none}
+html.look-tech .cmdbar{display:flex;align-items:center;gap:10px;background:#0E0E12;color:#F3F1EC;border-radius:18px;padding:6px 6px 6px 16px;margin:0 0 18px}
+html.look-tech .cmdbar .mono{color:var(--sage);font-size:15px}
+html.look-tech .cmdbar input{flex:1;min-width:0;background:transparent!important;border:0!important;outline:none;color:#F3F1EC;font-family:'JetBrains Mono',monospace;font-size:13px;padding:10px 0}
+html.look-tech .cmdbar input::placeholder{color:#8F8FA0}
+html.look-tech .cmdgo{width:42px;height:42px;border-radius:12px;border:0;background:var(--sage);color:#0E0E12;font-size:18px;font-weight:700}
+.garden2 .gardenrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.gplant{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
+.gsegs{display:flex;flex-direction:column-reverse;gap:3px;width:46px}
+.gsegs span{height:7px;border-radius:3px}
+.gplant b{font-size:13px}
+.gplant .mono{font-size:11px;color:var(--muted)}
+.gplant small{font-size:11px;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+@media (max-width:640px){.garden2 .gardenrow{gap:6px}.gplant small{display:none}.gsegs{width:34px}}
+/* 2.0 dark */
+html.dark.look-tech{--cream-2:#0B0B10;--ink:#F3F1EC;--muted:#A9A6B8;--line:#2A2846;--g-off:#2A2846}
+html.dark.look-tech .card{background:#17162A;box-shadow:none;border:1px solid #232140}
+html.dark.look-tech .hero{background:#23213A}
+html.dark.look-tech .tab{background:#17162A;border-color:#2A2846;color:#F3F1EC}
+html.dark.look-tech .tab.on{background:var(--sage);color:#0E0E12;border-color:var(--sage)}
+html.dark.look-tech .pill{background:#23213A;color:#D9D6E6}
+html.dark.look-tech .btn.ghost{color:#F3F1EC;border-color:#3A3758}
+html.dark.look-tech .kpi .big,html.dark.look-tech .debt .big,html.dark.look-tech .stat b{color:var(--sage)!important}
+html.dark.look-tech .top .date{color:var(--smoothie)}
+html.dark.look-tech .cmdbar{background:#17162A;border:1px solid #2A2846}
+/* 2.0 auto: fonts */
+html.look-tech h1,html.look-tech h2,html.look-tech h3{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .brand{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .inspo-text{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .vcard figcaption{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .vcard.quote .qt{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .big{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .stat b{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .bentitle{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .timer-big{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .flash-text{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .bnote.quote{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .b3sign{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .acgcols h3{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .agdate b{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .avatar-ph{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .prof-greet{font-family:'JetBrains Mono',monospace}
+html.look-tech .prof-stats b{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .tb-title{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .tb-brand{font-family:'JetBrains Mono',monospace}
+html.look-tech .lvpts{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .recap-title{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .rtile .rn{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .brand small{font-family:'JetBrains Mono',monospace}
+html.look-tech .top .date{font-family:'JetBrains Mono',monospace}
+html.look-tech .win{font-family:'JetBrains Mono',monospace}
+html.look-tech .vcard figcaption{font-family:'JetBrains Mono',monospace}
+html.look-tech .inspo .label{font-family:'JetBrains Mono',monospace}
+html.look-tech .handwrite{font-family:'JetBrains Mono',monospace}
+html.look-tech .empty{font-family:'JetBrains Mono',monospace}
+html.look-tech .fact b{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .ch3{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .vbig3 b{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .dn-big{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+html.look-tech .dp-big{font-family:'Space Grotesk',Inter,sans-serif;font-style:normal;font-weight:700}
+/* 2.0 auto: dark palette */
+html.dark.look-tech .flash-face.front,html.dark.look-tech .sjar-glass{background:#17162A}
+html.dark.look-tech .srch-pill{background:#17162A}
+html.dark.look-tech .mday.big{background:#2A2240}
+html.dark.look-tech .horo p.handwrite,html.dark.look-tech .card .handwrite[style*="plum"]{color:#C9BEFF!important}
+html.dark.look-tech .agdate b,html.dark.look-tech .evline a,html.dark.look-tech .evdesc a{color:#C9BEFF}
+html.dark.look-tech .crop-box{background:#17162A}
+html.dark.look-tech .profile{background:#17162A}
+html.dark.look-tech .avatar-big,html.dark.look-tech .avatar-cam{border-color:#17162A}
+html.dark.look-tech .prof-name,html.dark.look-tech .prof-stats b{color:#C9BEFF}
+html.dark.look-tech .prof-status{background:#2A2240;color:#C9BEFF}
+html.dark.look-tech{--cream-2:#0B0B10;--ink:#F3F1EC;--line:#2A2846}
+html.dark.look-tech .kpi .big,html.dark.look-tech .debt .big,html.dark.look-tech .stat b{color:#C9BEFF!important}
+html.dark.look-tech .hday,html.dark.look-tech .lvbar:not(.big){background:#1E1C34}
+html.dark.look-tech .bar[style*="var(--cream)"]{background:#1E1C34!important}
+html.dark.look-tech .small-h .hbig{background:#0B0B10}
+html.dark.look-tech .badge{background:#0B0B10}
+html.dark.look-tech main{background:radial-gradient(420px 300px at 100% -40px, rgba(205,64,108,.18), transparent 70%),radial-gradient(380px 280px at -60px 55%, rgba(169,181,155,.12), transparent 70%),#0B0B10}
+html.dark.look-tech .card,html.dark.look-tech .levelstrip,html.dark.look-tech .askpanel{background:#17162A}
+html.dark.look-tech input[type=text],html.dark.look-tech input[type=date],html.dark.look-tech input[type=number],html.dark.look-tech input[type=time],html.dark.look-tech input[type=url],html.dark.look-tech select,html.dark.look-tech textarea{background:#0B0B10;border-color:#2A2846}
+html.dark.look-tech .check{background:#0B0B10}
+html.dark.look-tech .top h1,html.dark.look-tech .stat b,html.dark.look-tech .lvpts,html.dark.look-tech .card h2 .link,html.dark.look-tech .rtile .rn{color:#C9BEFF}
+html.dark.look-tech .stat,html.dark.look-tech .stat:nth-child(n){background:#1E1C34}
+html.dark.look-tech .kpi:nth-of-type(n){background:#17162A}
+html.dark.look-tech .tab{background:#1E1C34}
+html.dark.look-tech .chip{background:#1E1C34;border-color:#2A2846}
+html.dark.look-tech .btn.ghost{color:#C9BEFF;border-color:#2A2846}
+html.dark.look-tech .sticker{background:#17162A}
+html.dark.look-tech .pill{background:#1E1C34;color:#C9BEFF}
+html.dark.look-tech .maillink{background:#1E1C34;color:#C9BEFF}
+html.dark.look-tech .bday.sel{background:#2A2240}
+html.dark.look-tech .classcard,html.dark.look-tech .debt,html.dark.look-tech .vibe{background:#0B0B10}
+html.dark.look-tech .jarlabel,html.dark.look-tech .handwrite[style*="plum"]{color:#C9BEFF!important}
+html.dark.look-tech .mood{background:#0B0B10}
+html.dark.look-tech .cal .d{background:#0B0B10}
+html.dark.look-tech .connect{background:#1E1C34}
+html.dark.look-tech .navbtn.on{background:#F3F1EC}
+html.dark.look-tech .plg{color:#C9BEFF}
+html.dark.look-tech .dn-big,html.dark.look-tech .dp-big{color:#C9BEFF}
+html.dark.look-tech .btn.sage{color:#08080C}
+html.dark.look-tech .bentitle,html.dark.look-tech .mday-l,html.dark.look-tech .mday .msign{color:#C9BEFF}
+html.dark.look-tech #home-timer{color:#C9BEFF!important}
+html.dark.look-tech .link{color:#C9BEFF}
+html.dark.look-tech .heart{color:#C9BEFF}
+html.dark.look-tech a.small,html.dark.look-tech .maillink{color:#C9BEFF}
+html.look-tech main{background-image:radial-gradient(520px 320px at 100% -60px,rgba(91,63,224,.10),transparent 70%)}
+html.dark.look-tech main{background-color:#0B0B10;background-image:radial-gradient(520px 320px at 100% -60px,rgba(124,92,255,.16),transparent 70%)}
 /* ===== debug pass fixes ===== */
 /* speed: let the browser skip laying out cards that are off screen */
 .grid>.card{content-visibility:auto;contain-intrinsic-size:auto 320px}
@@ -960,7 +1096,7 @@ function buildDoc(){
   var json = JSON.stringify(clean).replace(/</g,"\\u003c");
   return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Mind Space Demo</title>\n"+
     "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n"+
-    "<link href=\"https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap\" rel=\"stylesheet\">\n"+
+    "<link href=\"https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap\" rel=\"stylesheet\">\n"+
     "<style id=\"app-style\">"+style+"</style>\n</head>\n<body>\n<div id=\"root\"></div>\n"+
     "<script id=\"app-state\" type=\"application/json\">"+json+"<\/script>\n"+
     "<script id=\"app-script\">"+script+"<\/script>\n</body>\n</html>";
@@ -4375,6 +4511,99 @@ document.addEventListener("click",function(e){
   }
   e.preventDefault(); render();
   var cc=document.querySelector(".chakracard"); if(cc&&el.dataset.a!=="ch-pick"){ var r=cc.getBoundingClientRect(); if(r.top<0||r.top>innerHeight*0.6) cc.scrollIntoView({block:"start",behavior:"smooth"}); }
+});
+
+/* ===================== MIND SPACE 2.0 LOOK ===================== */
+var TECH_SKIN={id:"tech",name:"2.0 — Tech (bold & modern)",builtIn:true,c:{olive:"#0E0E12",plum:"#5B3FE0",rasp:"#FF7A59",saffron:"#E0A800",sage:"#D7FF5C",cream:"#ECE9E2",sand:"#E8DFC9",forest:"#1FA67A",smoothie:"#A996FF"}};
+var _allSkinsBase=allSkins;
+allSkins=function(){ return [ORIGINAL_SKIN,TECH_SKIN].concat(S.skins); };
+function techOn(){ return S.settings.look==="tech"; }
+function applyLook(){
+  var h=document.documentElement;
+  h.classList.toggle("look-tech",techOn());
+}
+function setLook(l){
+  if(l==="tech"&&!techOn()){ if(S.settings.skin!=="tech") S.settings.prevSkin=S.settings.skin; S.settings.skin="tech"; }
+  if(l!=="tech"&&techOn()){ S.settings.skin=S.settings.prevSkin||"original"; }
+  S.settings.look=l; applyLook(); applySkin(); save();
+}
+(function initLook(){
+  if(!S.settings.look){ S.settings.prevSkin=S.settings.skin; S.settings.look="tech"; S.settings.skin="tech"; }
+  applyLook(); applySkin();
+})();
+var _applyThemeLook=applyTheme; applyTheme=function(){ _applyThemeLook(); try{ applyLook(); }catch(_){} };
+
+/* ---------- growth garden ---------- */
+function daysAgoStr(n){ var d=new Date(); d.setDate(d.getDate()-n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function gardenLevels(){
+  var wk=daysAgoStr(7), mo=todayStr().slice(0,7), out=[];
+  try{
+    var apps=(S.jobs||[]).filter(function(j){ return (j.date||"")>=wk; }).length;
+    var ivs=(S.jobs||[]).filter(function(j){ return j.status==="interview"||j.status==="offer"; }).length;
+    out.push({k:"Career",lv:Math.min(5,Math.ceil(apps/2)+(ivs?1:0)),c:"#5B3FE0",why:apps+" applications this week"+(ivs?", "+ivs+" interviewing":"")});
+  }catch(_){ out.push({k:"Career",lv:0,c:"#5B3FE0",why:""}); }
+  try{
+    var sd=(S.assignments||[]).filter(function(a){ return a.done&&((a.doneDate||a.due||"")>=wk); }).length;
+    var fm=(S.focus||[]).filter(function(f){ return (f.date||"")>=wk; }).length;
+    var st=(S.todos||[]).filter(function(t){ return t.done&&t.tag==="school"&&((t.due||t.created||"")>=wk); }).length;
+    var n=sd+fm+st; out.push({k:"School",lv:Math.min(5,n),c:"#FF7A59",why:n+" study wins this week"});
+  }catch(_){ out.push({k:"School",lv:0,c:"#FF7A59",why:""}); }
+  try{
+    var bills=(S.bills||[]).filter(function(b){ return b.recurring==="monthly"; });
+    var paid=bills.filter(function(b){ return (b.paidMonths||[]).indexOf(mo)>=0||b.paid; }).length;
+    var lvm=bills.length?Math.round(paid/bills.length*4):0;
+    if((S.savings||[]).some(function(x){ return +x.saved>0; })) lvm++;
+    out.push({k:"Money",lv:Math.min(5,lvm),c:"#E0A800",why:paid+" of "+bills.length+" monthly bills paid"});
+  }catch(_){ out.push({k:"Money",lv:0,c:"#E0A800",why:""}); }
+  try{
+    var hits=0, hs=S.habits||[]; hs.forEach(function(h){ for(var i=0;i<7;i++){ if(h.days&&h.days[daysAgoStr(i)]) hits++; } });
+    var moods=(S.moods||[]).filter(function(m){ return (m.date||"")>=wk; }).length;
+    var lvs=hs.length?Math.round(hits/(hs.length*7)*4):0; if(moods>=4) lvs++;
+    out.push({k:"Self-care",lv:Math.min(5,lvs),c:"#1FA67A",why:hits+" habit check-ins, "+moods+" mood logs this week"});
+  }catch(_){ out.push({k:"Self-care",lv:0,c:"#1FA67A",why:""}); }
+  try{
+    var bk=(S.books||[]).filter(function(b){ return b.status==="reading"; })[0], pct=0;
+    if(bk){ pct=bk.mode==="pages"&&+bk.pages?(+bk.current||0)/(+bk.pages)*100:(+bk.percent||0); }
+    var fin=(S.books||[]).filter(function(b){ return b.status==="done"; }).length;
+    out.push({k:"Reading",lv:Math.min(5,Math.round(pct/25)+(fin?1:0)),c:"#2B8AD9",why:bk?esc(bk.title)+" · "+Math.round(pct)+"%":"No book in progress"});
+  }catch(_){ out.push({k:"Reading",lv:0,c:"#2B8AD9",why:""}); }
+  return out;
+}
+function gardenCard(){
+  var g=gardenLevels();
+  return '<div class="card span-12 garden2"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Your garden</h2><span class="mono small muted">GROWS AS YOU TEND IT</span></div>'+
+    '<div class="gardenrow">'+g.map(function(p){
+      var segs=""; for(var i=0;i<5;i++) segs+='<span style="background:'+(i<p.lv?p.c:"var(--g-off)")+'"></span>';
+      return '<div class="gplant" title="'+p.why+'"><div class="gsegs">'+segs+'</div><b>'+p.k+'</b><span class="mono">LV'+p.lv+'</span><small>'+p.why+'</small></div>';
+    }).join("")+'</div></div>';
+}
+function commandBar(){
+  return '<form class="cmdbar" data-f="cmd"><span class="mono" aria-hidden="true">›</span><input type="text" name="q" aria-label="Tell Mind Space" placeholder="Tell Mind Space… “spent $40 on groceries”" autocomplete="off"><button class="cmdgo" aria-label="Add">↵</button></form>';
+}
+document.addEventListener("submit",function(e){
+  var f=e.target; if(!f||f.dataset.f!=="cmd") return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  var q=(f.q.value||"").trim(); if(!q) return;
+  ui.qaOpen=true; ui.qaResult=""; qaRun(q);
+},true);
+var _homeLook=VIEWS.home;
+VIEWS.home=function(){
+  var h=_homeLook();
+  if(!techOn()) return h;
+  var k=h.indexOf('<div class="grid">');
+  var add=commandBar()+'<div class="grid" style="margin-bottom:18px">'+gardenCard()+'</div>';
+  return k>=0? h.slice(0,k)+add+h.slice(k) : h+add;
+};
+function lookCard(){
+  var t=techOn();
+  return '<div class="card span-12"><h2>Look</h2><div class="small muted" style="margin-bottom:10px">Mind Space 2.0 is the bold, modern look. Classic brings back your previous colors.</div>'+
+    '<div class="row" style="gap:8px"><button class="btn'+(t?'':' ghost')+'" data-a="look" data-v="tech">2.0 · Tech</button><button class="btn'+(t?' ghost':'')+'" data-a="look" data-v="classic">Classic</button></div></div>';
+}
+var _prefsLook=VIEWS.prefs;
+VIEWS.prefs=function(){ var h=_prefsLook(), k=h.indexOf('<div class="grid">'); return k>=0? h.slice(0,k+18)+lookCard()+h.slice(k+18) : h+lookCard(); };
+document.addEventListener("click",function(e){
+  var el=e.target.closest('[data-a="look"]'); if(!el) return;
+  e.preventDefault(); setLook(el.dataset.v); render();
 });
 
 var LAST_VIEW="";

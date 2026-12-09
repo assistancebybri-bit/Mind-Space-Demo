@@ -2,6 +2,8 @@
 
 Mind Space is an all-in-one personal dashboard: one place for my day, my goals, my money, my reading and my reflection. I designed it and built it with **Claude** as my AI collaborator, and I use the real version every day.
 
+![Mind Space preview](docs/preview.png)
+
 **▶ Live demo:** https://assistancebybri-bit.github.io/Mind-Space-Demo/
 
 > This demo runs on **sample data** for a made-up person, "Alex". None of my personal information is in this repository. Anything you add in the demo saves only in your own browser.
