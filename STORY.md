@@ -31,6 +31,6 @@ Your mind is different from mine, and your Mind Space should be too. If you buil
 3. **What do you want to see more of?** Make that the first thing on your home screen.
 4. **Keep only what you actually use.** I deleted a whole page once because it wasn't me.
 
-This demo uses a made-up person, "Alex", with sample data. My real Mind Space stays private. It's mine.
+This demo uses a completely made-up person, Alex Rivera, with a different life and sample data. My real Mind Space stays private. It's mine.
 
 — Brittany Brown

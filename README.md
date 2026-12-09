@@ -6,7 +6,7 @@ Mind Space is an all-in-one personal dashboard: one place for my day, my goals, 
 
 **▶ Live demo:** https://assistancebybri-bit.github.io/Mind-Space-Demo/
 
-> This demo runs on **sample data** for a made-up person, "Alex". None of my personal information is in this repository. Anything you add in the demo saves only in your own browser.
+> This demo runs on **sample data** for a completely made-up person: **Alex Rivera**, a Denver graphic designer moving into UX design. Alex's job, schooling, money, astrology chart, affirmations and everything else are fictional and different from mine. None of my personal information is in this repository. Anything you add in the demo saves only in your own browser.
 
 ## Why I built it
 
