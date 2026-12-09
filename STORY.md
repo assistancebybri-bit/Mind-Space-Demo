@@ -1,0 +1,36 @@
+# The story behind Mind Space
+
+Mind Space is a reflection of my mind: how I see the world, how I think, and what actually works for me.
+
+I didn't start with a template or a productivity system someone else designed. I started with a question: *what would it look like if everything I care about lived in one place, arranged the way my brain already connects it?*
+
+## Why it looks the way it does
+
+For me, life isn't split into neat, separate apps. My job search, my budget, my classes, my reading, my moods, my faith, the moon and my energy all affect each other. So in Mind Space they sit side by side:
+
+- **Career and money next to affirmations and scripture**, because how I feel about myself shows up in how I show up for my goals.
+- **Astrology, Vedic charts and chakras next to to-dos**, because checking in with my energy helps me plan my day, not just react to it.
+- **A morning ritual and an evening wind-down**, because how I start and end the day sets the tone for everything in between.
+- **A garden instead of a scoreboard**, because growth feels better when it's something you tend, not something you're graded on.
+- **Wins, gratitude and a monthly "Wrapped"**, because I want to see how far I've come, not only what's left to do.
+
+None of this is meant to be the "right" way to organize a life. It's *my* way.
+
+## How it was built
+
+I'm the product owner, designer and tester. I decide what to build, describe how it should feel, use it every day, and report what's not working: lost edits, lag, a button out of place. I build it with Claude, an AI assistant, which writes the code. Then we test and fix it together.
+
+Every feature started as a real need in my day. When something annoyed me, we fixed it. When I wished something existed, we built it.
+
+## Make your own
+
+Your mind is different from mine, and your Mind Space should be too. If you build your own, start with you, not with features:
+
+1. **What do you think about every day?** Those are your sections.
+2. **What helps you feel grounded?** For me it's affirmations, scripture and the moon. For you it might be music, workouts or your family calendar.
+3. **What do you want to see more of?** Make that the first thing on your home screen.
+4. **Keep only what you actually use.** I deleted a whole page once because it wasn't me.
+
+This demo uses a made-up person, "Alex", with sample data. My real Mind Space stays private. It's mine.
+
+— Brittany Brown

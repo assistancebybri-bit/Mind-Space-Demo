@@ -8,6 +8,12 @@ Mind Space is an all-in-one personal dashboard: one place for my day, my goals, 
 
 > This demo runs on **sample data** for a made-up person, "Alex". None of my personal information is in this repository. Anything you add in the demo saves only in your own browser.
 
+## Why I built it
+
+Mind Space is a reflection of my mind: how I see the world and what works for me. My career, money, school, faith, moods, the moon and my energy all connect, so here they live side by side. It isn't meant to be the "right" way to organize a life; it's *my* way, and yours should look like you.
+
+👉 **[Read the full story behind Mind Space](STORY.md)**, including how to start your own.
+
 ## What's inside
 
 | Area | Features |
