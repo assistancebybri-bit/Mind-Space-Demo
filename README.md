@@ -12,7 +12,7 @@ Mind Space is an all-in-one personal dashboard: one place for my day, my goals, 
 
 Mind Space reflects how I think and what works for me. My career, money, learning and wellbeing all affect each other, so they live side by side instead of in separate apps. It isn't meant to be the "right" way to organize a life; it's *my* way, and yours should look like you.
 
-👉 **[Read the story behind Mind Space](STORY.md)**
+👉 **[Read the story behind Mind Space](STORY.md)** · ✨ **[Build your own Mind Space](BUILD-YOUR-OWN.md)** (no coding needed)
 
 ## What's inside
 
