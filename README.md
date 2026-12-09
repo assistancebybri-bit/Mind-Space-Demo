@@ -16,8 +16,9 @@ Mind Space is an all-in-one personal dashboard: one place for my day, my goals, 
 | **Productivity** | To-dos with tags and due dates, calendar, habits with streaks, focus timer, weekly review |
 | **Career** | Job-application tracker with follow-up and archive tabs, interview prep, wins log, degrees and certifications |
 | **Money** | Bills, savings goals, and a **debt payoff planner** that simulates snowball vs. avalanche month by month |
-| **Mind & spirit** | Journal and notes, gratitude, books with ratings and notes, affirmations, a guided **7-chakra activation flow** |
+| **Mind & spirit** | Journal and notes, gratitude, books with ratings and notes, affirmations, a guided **7-chakra activation flow**, and **Breathe**: guided breathing with an animated bubble and soft chakra tones |
 | **Astrology engine** | Live planet positions, moon phase and rise/set times, retrogrades and stations, whole-sign houses, a natal chart wheel, and a full **Vedic (sidereal) chart** with nakshatras, panchang, dasha periods and Sade Sati, all calculated in the browser |
+| **Rituals & recaps** | Morning ritual, focus mode and evening wind-down; a growth garden; a monthly swipe-through **Mind Space Wrapped** |
 | **Personal** | Color themes ("skins"), dark mode, cycle tracking, meal planning |
 
 ## How it's built
@@ -40,7 +41,8 @@ I act as product owner, designer and QA lead. I decide what to build, write the 
 - [x] Gmail and Calendar sync, daily summary email
 - [x] Skins, search, music
 - [x] Astrology 2.0, Vedic charts, debt planner, chakra flow
-- [ ] **Mind Space 2.0**: five "rooms", time-of-day modes, a talk-to-it command bar, a growth "garden"
+- [x] **Mind Space 2.0**: bold new look, five "rooms", time-of-day rituals, command bar, growth garden
+- [x] Breathe and Mind Space Wrapped
 - [ ] A real app with logins, so anyone can make their own
 
 See [CHANGELOG.md](CHANGELOG.md) for details.

@@ -1,6 +1,8 @@
 # Changelog
 
 ## December 2026
+- **Breathe**: a calm space with box breathing, 4-7-8, even breath and a 7-chakra journey: an animated breathing bubble, soft tones and calm minutes that grow your Self-care plant.
+- **Mind Space Wrapped**: a swipe-through story of your month (mood, wins, career, reading, habits, gratitude, calm minutes).
 - **Mind Space 2.0**: bold, modern tech look; five "rooms" (Today, Me, Grow, Home, Sanctuary); morning ritual, focus mode and evening wind-down; a growth garden; a talk-to-it command bar.
 - **Chakra activation**: 77 affirmations across the seven chakras, and a guided root-to-crown flow with breath cues and mantras.
 - **Vedic astrology**: sidereal chart (North Indian style), nakshatras, today's panchang, Vimshottari dasha timeline, Sade Sati.

@@ -958,6 +958,40 @@ html.dark.look-tech .rstep.on{background:#D7FF5C;border-color:#D7FF5C;color:#0E0
 html.dark.look-tech .rstep.on .mono{color:#0E0E12}
 html.dark.look-tech .rcheck{border-color:#F3F1EC}
 @media (max-width:640px){.rmodes .rmode{padding:7px 9px}.rsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.ritual .row:first-child{flex-wrap:wrap}}
+/* ===== 2.0 phase 3: breathe + wrapped ===== */
+.medcard{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:440px;justify-content:center}
+.medstage{position:relative;width:min(320px,78vw);height:min(320px,78vw);display:flex;align-items:center;justify-content:center}
+.medbubble{position:absolute;inset:0;border-radius:50%;transform:scale(.55);box-shadow:0 0 80px rgba(124,92,255,.35);will-change:transform}
+.medtext{position:relative;text-align:center;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.medlabel{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;letter-spacing:-.02em}
+.medcount{font-family:'JetBrains Mono',monospace;font-size:16px;opacity:.9;margin-top:4px}
+.medtime{font-family:'JetBrains Mono',monospace;font-size:15px;min-width:52px;text-align:center}
+.medchakra{text-align:center;max-width:420px;font-size:14px;line-height:1.45}
+.meddone{margin-top:8px;font-weight:600}
+.medopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:transparent;border-radius:14px;padding:11px 13px;color:var(--ink);min-height:48px}
+.medopt span{font-size:12px;color:var(--muted)}
+.medopt.on{border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+.medopt:disabled,.chip:disabled{opacity:.55;cursor:default}
+html.look-tech .medopt.on{border-color:#0E0E12;box-shadow:inset 0 0 0 1px #0E0E12}
+html.dark.look-tech .medopt.on{border-color:var(--sage);box-shadow:inset 0 0 0 1px var(--sage)}
+@media (prefers-reduced-motion:reduce){.medbubble{transform:scale(.8)!important}}
+.wrapbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;border:0;border-radius:22px;padding:18px 20px;margin:0 0 18px;text-align:left;color:#F3F1EC;background:linear-gradient(120deg,#0E0E12 0%,#2A2150 55%,#5B3FE0 100%);cursor:pointer}
+.wrapbtn .mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:#D7FF5C;letter-spacing:.06em}
+.wrapbtn b{font-family:'Space Grotesk',sans-serif;font-size:22px}
+.wrapbtn .small{opacity:.8}
+.wrapov{position:fixed;inset:0;z-index:200;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:60px 28px 40px;transition:background .35s}
+.wbars{position:absolute;top:16px;left:16px;right:60px;display:flex;gap:4px}
+.wbar{flex:1;height:4px;border-radius:2px;background:var(--wfg);opacity:.3}
+.wbar.done,.wbar.on{opacity:1}
+.wclose{position:absolute;top:6px;right:12px;width:44px;height:44px;border:0;background:transparent;color:var(--wfg);font-size:30px;z-index:3}
+.wtap{position:absolute;top:0;bottom:0;border:0;background:transparent;z-index:1}
+.wprev{left:0;width:33%}.wnext{right:0;width:67%}
+.wslide{position:relative;z-index:0;max-width:720px;margin:0 auto;width:100%;pointer-events:none}
+.wk{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;opacity:.85}
+.wbig{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(52px,12vw,112px);line-height:.95;letter-spacing:-.04em;margin:14px 0 18px;overflow-wrap:anywhere}
+.wbig.sm{font-size:clamp(30px,6vw,56px);line-height:1.1}
+.wsub{font-size:clamp(17px,2.4vw,22px);line-height:1.45;max-width:560px;opacity:.95}
+.wfoot{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;opacity:.7}
 /* ===== debug pass fixes ===== */
 /* speed: let the browser skip laying out cards that are off screen */
 .grid>.card{content-visibility:auto;contain-intrinsic-size:auto 320px}
@@ -1008,7 +1042,7 @@ html.dark .handwrite{color:var(--smoothie)!important}
 </head>
 <body>
 <div id="root"></div>
-<script id="app-state" type="application/json">{"updatedAt": 0, "demoAnchor": "2027-01-15", "settings": {"name": "Alex", "cycleLen": 28, "periodLen": 5, "theme": "light", "homeOrder": ["intention", "glance", "reminders", "upnext", "comingup", "wins", "habits", "focus", "goals", "money", "sky", "gratitude", "reading"], "homeHidden": [], "focus": {"work": 25, "brk": 5}, "cycleGoal": "track", "privCycle": true, "textSize": "normal", "bookGoal": 6}, "intention": {"date": "2027-01-15", "text": "Finish strong and protect my evening."}, "todos": [{"id": "d001", "text": "Submit weekly status report", "done": false, "due": "2027-01-15", "tag": "work", "created": "2027-01-13"}, {"id": "d002", "text": "Book dentist appointment", "done": false, "due": "2027-01-16", "tag": "home", "created": "2027-01-12"}, {"id": "d003", "text": "Read chapter 4 for class", "done": false, "due": "2027-01-17", "tag": "school", "created": "2027-01-14"}, {"id": "d004", "text": "Follow up with Northwind Health recruiter", "done": false, "due": "2027-01-18", "tag": "job", "created": "2027-01-11"}, {"id": "d005", "text": "Pay electric bill", "done": true, "due": "2027-01-14", "tag": "money", "created": "2027-01-09"}, {"id": "d006", "text": "Meal prep for the week", "done": true, "due": "2027-01-13", "tag": "home", "created": "2027-01-10"}], "moods": [{"date": "2027-01-09", "mood": 3, "note": "", "energy": ""}, {"date": "2027-01-10", "mood": 4, "note": "", "energy": ""}, {"date": "2027-01-11", "mood": 3, "note": "", "energy": ""}, {"date": "2027-01-12", "mood": 2, "note": "", "energy": ""}, {"date": "2027-01-13", "mood": 4, "note": "", "energy": ""}, {"date": "2027-01-14", "mood": 5, "note": "", "energy": ""}], "periods": [{"start": "2026-12-06", "end": "2026-12-11", "flow": "Medium", "symptoms": []}, {"start": "2027-01-03", "end": "2027-01-07", "flow": "Medium", "symptoms": ["Cramps"]}], "books": [{"id": "d007", "title": "Pride and Prejudice", "author": "Jane Austen", "notes": "Sample book for the demo.", "status": "reading", "mode": "pages", "percent": 0, "pages": 432, "current": 190, "rating": 0, "color": 2, "started": "2027-01-01", "finished": "", "journal": [], "questions": []}, {"id": "d008", "title": "Meditations", "author": "Marcus Aurelius", "notes": "Short reflections, one per morning.", "status": "done", "mode": "pages", "percent": 0, "pages": 256, "current": 256, "rating": 4, "color": 4, "started": "2026-11-16", "finished": "2026-12-26", "journal": [], "questions": []}], "wins": [{"id": "d009", "text": "Got a callback for a data analyst role", "date": "2027-01-13", "tag": "job"}, {"id": "d010", "text": "Six-day water streak", "date": "2027-01-14", "tag": "health"}, {"id": "d011", "text": "Paid off a credit card", "date": "2027-01-06", "tag": "money"}], "inbox": [], "events": [{"id": "d012", "date": "2027-01-16", "time": "10:00 AM", "title": "Phone screen — Northwind Health", "kind": "interview"}, {"id": "d013", "date": "2027-01-19", "time": "6:00 PM", "title": "Study group", "kind": "appointment"}], "notes": [{"id": "d014", "title": "Welcome to the Mind Space demo", "text": "Everything here is sample data. Add, edit and delete freely — changes save in your own browser only.", "date": "2027-01-15", "folder": "", "pinned": true}, {"id": "d015", "title": "Interview questions to ask", "text": "What does success look like in 90 days?\nHow does the team handle changing priorities?", "date": "2027-01-12", "folder": "Career", "pinned": false}], "jobs": [{"id": "d016", "company": "Northwind Health", "role": "Healthcare Data Analyst", "date": "2027-01-07", "status": "interview", "notes": "Phone screen booked."}, {"id": "d017", "company": "Contoso Care", "role": "AI Support Specialist", "date": "2027-01-03", "status": "applied", "notes": ""}, {"id": "d018", "company": "Fabrikam Medical", "role": "Prior Authorization Lead", "date": "2026-12-26", "status": "applied", "notes": ""}, {"id": "d019", "company": "Tailspin Clinics", "role": "Data Integrity Specialist", "date": "2026-12-06", "status": "rejected", "notes": ""}], "education": [{"id": "d020", "kind": "Degree", "name": "B.S. Health Administration", "issuer": "Sample University", "status": "done", "date": "2025-05-25", "progress": 100, "credId": "", "link": "", "notes": ""}, {"id": "d021", "kind": "Certification", "name": "Data Analytics Certificate", "issuer": "Sample Academy", "status": "progress", "date": "2027-05-15", "progress": 45, "credId": "", "link": "", "notes": ""}], "startedAt": "2026-11-16", "inspo": {"favs": [], "custom": []}, "vision": [], "trash": [], "bills": [{"id": "d022", "name": "Rent", "amount": 1200, "recurring": "monthly", "dueDay": 1, "due": "", "paidMonths": [], "paid": false}, {"id": "d023", "name": "Electric", "amount": 85, "recurring": "monthly", "dueDay": 14, "due": "", "paidMonths": [], "paid": false}, {"id": "d024", "name": "Phone", "amount": 60, "recurring": "monthly", "dueDay": 20, "due": "", "paidMonths": [], "paid": false}], "debts": [{"id": "d025", "name": "Store card", "start": 450, "balance": 450, "payments": [], "note": "Sample"}, {"id": "d026", "name": "Credit card", "start": 1800, "balance": 1620, "payments": [], "note": "Sample"}], "debtPlan": {"method": "snowball", "monthly": "150", "mins": {}, "apr": {}}, "classes": [], "assignments": [], "habits": [{"id": "d027", "name": "Drink water", "emoji": "💧", "days": {"2027-01-14": true, "2027-01-13": true, "2027-01-12": true, "2027-01-11": true, "2027-01-10": true, "2027-01-09": true}}, {"id": "d028", "name": "Move 20 min", "emoji": "🚶", "days": {"2027-01-14": true, "2027-01-12": true}}, {"id": "d029", "name": "Read 10 pages", "emoji": "📖", "days": {"2027-01-13": true}}], "weekly": {}, "gratitude": [{"id": "d030", "text": "A slow, sunny morning", "date": "2027-01-14"}], "playlists": [], "badgeLog": {}, "profile": {"avatar": null, "cover": null, "name": "Alex", "bio": "Healthcare ops • data • lifelong learner", "status": "✨ Building my best life"}, "astro": {"big3": {"sun": "Aquarius", "rising": "Aquarius", "moon": "Gemini"}, "daily": {}, "likes": [], "birth": {"date": "1993-02-02", "time": "07:15", "tz": -7, "tzLabel": "Mountain (MST)", "city": "Denver", "lat": 39.74, "lon": -104.99}, "tweetsGen": []}, "benefits": [], "documents": [], "income": [], "spend": [], "savings": [{"id": "d031", "name": "Emergency fund", "emoji": "🛟", "target": 1000, "saved": 320}], "meals": {}, "groceries": [], "focus": [], "vault": [], "family": [], "decks": [], "intimacy": [], "pregTests": [], "bodyLog": {}, "bc": {"method": "", "next": "", "taken": {}}, "pregnancy": {"active": false, "due": "", "lmp": "", "notes": [], "appts": []}, "skins": [], "music": {"moods": [], "tracks": [], "last": ""}}</script>
+<script id="app-state" type="application/json">{"updatedAt": 0, "demoAnchor": "2027-01-15", "settings": {"name": "Alex", "cycleLen": 28, "periodLen": 5, "theme": "light", "homeOrder": ["intention", "glance", "reminders", "upnext", "comingup", "wins", "habits", "focus", "goals", "money", "sky", "gratitude", "reading"], "homeHidden": [], "focus": {"work": 25, "brk": 5}, "cycleGoal": "track", "privCycle": true, "textSize": "normal", "bookGoal": 6}, "intention": {"date": "2027-01-15", "text": "Finish strong and protect my evening."}, "todos": [{"id": "d001", "text": "Submit weekly status report", "done": false, "due": "2027-01-15", "tag": "work", "created": "2027-01-13"}, {"id": "d002", "text": "Book dentist appointment", "done": false, "due": "2027-01-16", "tag": "home", "created": "2027-01-12"}, {"id": "d003", "text": "Read chapter 4 for class", "done": false, "due": "2027-01-17", "tag": "school", "created": "2027-01-14"}, {"id": "d004", "text": "Follow up with Northwind Health recruiter", "done": false, "due": "2027-01-18", "tag": "job", "created": "2027-01-11"}, {"id": "d005", "text": "Pay electric bill", "done": true, "due": "2027-01-14", "tag": "money", "created": "2027-01-09"}, {"id": "d006", "text": "Meal prep for the week", "done": true, "due": "2027-01-13", "tag": "home", "created": "2027-01-10"}], "moods": [{"date": "2027-01-09", "mood": 3, "note": "", "energy": ""}, {"date": "2027-01-10", "mood": 4, "note": "", "energy": ""}, {"date": "2027-01-11", "mood": 3, "note": "", "energy": ""}, {"date": "2027-01-12", "mood": 2, "note": "", "energy": ""}, {"date": "2027-01-13", "mood": 4, "note": "", "energy": ""}, {"date": "2027-01-14", "mood": 5, "note": "", "energy": ""}], "periods": [{"start": "2026-12-06", "end": "2026-12-11", "flow": "Medium", "symptoms": []}, {"start": "2027-01-03", "end": "2027-01-07", "flow": "Medium", "symptoms": ["Cramps"]}], "books": [{"id": "d007", "title": "Pride and Prejudice", "author": "Jane Austen", "notes": "Sample book for the demo.", "status": "reading", "mode": "pages", "percent": 0, "pages": 432, "current": 190, "rating": 0, "color": 2, "started": "2027-01-01", "finished": "", "journal": [], "questions": []}, {"id": "d008", "title": "Meditations", "author": "Marcus Aurelius", "notes": "Short reflections, one per morning.", "status": "done", "mode": "pages", "percent": 0, "pages": 256, "current": 256, "rating": 4, "color": 4, "started": "2026-11-16", "finished": "2026-12-26", "journal": [], "questions": []}], "wins": [{"id": "d009", "text": "Got a callback for a data analyst role", "date": "2027-01-13", "tag": "job"}, {"id": "d010", "text": "Six-day water streak", "date": "2027-01-14", "tag": "health"}, {"id": "d011", "text": "Paid off a credit card", "date": "2027-01-06", "tag": "money"}], "inbox": [], "events": [{"id": "d012", "date": "2027-01-16", "time": "10:00 AM", "title": "Phone screen — Northwind Health", "kind": "interview"}, {"id": "d013", "date": "2027-01-19", "time": "6:00 PM", "title": "Study group", "kind": "appointment"}], "notes": [{"id": "d014", "title": "Welcome to the Mind Space demo", "text": "Everything here is sample data. Add, edit and delete freely — changes save in your own browser only.", "date": "2027-01-15", "folder": "", "pinned": true}, {"id": "d015", "title": "Interview questions to ask", "text": "What does success look like in 90 days?\nHow does the team handle changing priorities?", "date": "2027-01-12", "folder": "Career", "pinned": false}], "jobs": [{"id": "d016", "company": "Northwind Health", "role": "Healthcare Data Analyst", "date": "2027-01-07", "status": "interview", "notes": "Phone screen booked."}, {"id": "d017", "company": "Contoso Care", "role": "AI Support Specialist", "date": "2027-01-03", "status": "applied", "notes": ""}, {"id": "d018", "company": "Fabrikam Medical", "role": "Prior Authorization Lead", "date": "2026-12-26", "status": "applied", "notes": ""}, {"id": "d019", "company": "Tailspin Clinics", "role": "Data Integrity Specialist", "date": "2026-12-06", "status": "rejected", "notes": ""}], "education": [{"id": "d020", "kind": "Degree", "name": "B.S. Health Administration", "issuer": "Sample University", "status": "done", "date": "2025-05-25", "progress": 100, "credId": "", "link": "", "notes": ""}, {"id": "d021", "kind": "Certification", "name": "Data Analytics Certificate", "issuer": "Sample Academy", "status": "progress", "date": "2027-05-15", "progress": 45, "credId": "", "link": "", "notes": ""}], "startedAt": "2026-11-16", "inspo": {"favs": [], "custom": []}, "vision": [], "trash": [], "bills": [{"id": "d022", "name": "Rent", "amount": 1200, "recurring": "monthly", "dueDay": 1, "due": "", "paidMonths": [], "paid": false}, {"id": "d023", "name": "Electric", "amount": 85, "recurring": "monthly", "dueDay": 14, "due": "", "paidMonths": [], "paid": false}, {"id": "d024", "name": "Phone", "amount": 60, "recurring": "monthly", "dueDay": 20, "due": "", "paidMonths": [], "paid": false}], "debts": [{"id": "d025", "name": "Store card", "start": 450, "balance": 450, "payments": [], "note": "Sample"}, {"id": "d026", "name": "Credit card", "start": 1800, "balance": 1620, "payments": [], "note": "Sample"}], "debtPlan": {"method": "snowball", "monthly": "150", "mins": {}, "apr": {}}, "classes": [], "assignments": [], "habits": [{"id": "d027", "name": "Drink water", "emoji": "💧", "days": {"2027-01-14": true, "2027-01-13": true, "2027-01-12": true, "2027-01-11": true, "2027-01-10": true, "2027-01-09": true}}, {"id": "d028", "name": "Move 20 min", "emoji": "🚶", "days": {"2027-01-14": true, "2027-01-12": true}}, {"id": "d029", "name": "Read 10 pages", "emoji": "📖", "days": {"2027-01-13": true}}], "weekly": {}, "gratitude": [{"id": "d030", "text": "A slow, sunny morning", "date": "2027-01-14"}], "playlists": [], "badgeLog": {}, "profile": {"avatar": null, "cover": null, "name": "Alex", "bio": "Healthcare ops • data • lifelong learner", "status": "✨ Building my best life"}, "astro": {"big3": {"sun": "Aquarius", "rising": "Aquarius", "moon": "Gemini"}, "daily": {}, "likes": [], "birth": {"date": "1993-02-02", "time": "07:15", "tz": -7, "tzLabel": "Mountain (MST)", "city": "Denver", "lat": 39.74, "lon": -104.99}, "tweetsGen": []}, "benefits": [], "documents": [], "income": [], "spend": [], "savings": [{"id": "d031", "name": "Emergency fund", "emoji": "🛟", "target": 1000, "saved": 320}], "meals": {}, "groceries": [], "focus": [], "vault": [], "family": [], "decks": [], "intimacy": [], "pregTests": [], "bodyLog": {}, "bc": {"method": "", "next": "", "taken": {}}, "pregnancy": {"active": false, "due": "", "lmp": "", "notes": [], "appts": []}, "medit": [{"date": "2027-01-12", "mins": 5, "mode": "box"}, {"date": "2027-01-14", "mins": 10, "mode": "chakra"}], "skins": [], "music": {"moods": [], "tracks": [], "last": ""}}</script>
 <script>
 /* Demo only: shift the sample data's dates so they always look current. */
 (function(){ try{
@@ -4727,7 +4761,7 @@ document.addEventListener("click",function(e){
     case "r-step": ui.rStep=+v; break;
     case "r-mood": var m=moodFor(t); if(m) m.mood=+v; else S.moods.push({date:t,mood:+v,note:"",energy:""}); rNext(4); save(); break;
     case "r-card": if(!S.reflect[t]) S.reflect[t]={}; S.reflect[t].card=true; rNext(4); save(); break;
-    case "r-todo": var x=S.todos.filter(function(y){return y.id===el.dataset.id;})[0]; if(x){ x.done=true; x.doneDate=t; } save(); break;
+    case "r-todo": var x=S.todos.filter(function(y){return y.id===el.dataset.id;})[0]; if(x){ x.done=true; x.doneDate=t; if(!x.doneAt) x.doneAt=t; } save(); break;
     case "r-feel": if(!S.reflect[t]) S.reflect[t]={}; S.reflect[t].feel=v; save(); break;
     default: return;
   }
@@ -4743,6 +4777,182 @@ document.addEventListener("submit",function(e){
   if(k==="r-tom"){ var tt=(f.text.value||"").trim(); if(tt) S.todos.push({id:uid(),text:tt,done:false,due:addDays(t,1),tag:"",created:t}); }
   save(); render();
 },true);
+
+/* ===================== MIND SPACE 2.0 — PHASE 3: BREATHE + WRAPPED ===================== */
+if(!S.medit) S.medit=[];
+NAV.push(["breathe","Breathe","🫧"]);
+CLASSIC_GROUPS[1][1].push("breathe");
+ROOMS[4][1]=["inspo","breathe","music"];
+applyRooms();
+
+var MED_PATTERNS={
+  box:{name:"Box breathing",sub:"4 in · 4 hold · 4 out · 4 hold — steadies nerves",ph:[["Breathe in",4,1],["Hold",4,0],["Breathe out",4,-1],["Hold",4,0]]},
+  r478:{name:"4-7-8 calm",sub:"4 in · 7 hold · 8 out — helps you wind down and sleep",ph:[["Breathe in",4,1],["Hold",7,0],["Breathe out",8,-1]]},
+  even:{name:"Even breath",sub:"5 in · 5 out — simple and balancing",ph:[["Breathe in",5,1],["Breathe out",5,-1]]},
+  chakra:{name:"Chakra journey",sub:"Root to crown, one chakra at a time, with a soft tone for each",ph:[["Breathe in",5,1],["Breathe out",5,-1]]}
+};
+var CHAKRA_HZ=[396,417,528,639,741,852,963];
+var MED={on:false,mode:"box",dur:5,start:0,raf:0,ctx:null,osc:null,gain:null,sound:true,lastCh:-1};
+function medTone(on,hz){
+  try{
+    if(!MED.sound) on=false;
+    if(on&&!MED.ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; MED.ctx=new AC(); }
+    if(!MED.ctx) return;
+    var t=MED.ctx.currentTime;
+    if(on){
+      if(!MED.osc){ MED.osc=MED.ctx.createOscillator(); MED.gain=MED.ctx.createGain(); MED.osc.type="sine"; MED.gain.gain.value=0; MED.osc.connect(MED.gain); MED.gain.connect(MED.ctx.destination); MED.osc.start(); }
+      MED.osc.frequency.setTargetAtTime(hz,t,0.4);
+      MED.gain.gain.setTargetAtTime(0.045,t,0.6);
+    } else if(MED.gain){
+      MED.gain.gain.setTargetAtTime(0,t,0.3);
+      var o=MED.osc; MED.osc=null; MED.gain=null; setTimeout(function(){ try{o.stop();}catch(_){} },900);
+    }
+  }catch(_){}
+}
+function medStart(){
+  MED.on=true; MED.start=performance.now(); MED.lastCh=-1;
+  if(MED.ctx&&MED.ctx.state==="suspended") try{MED.ctx.resume();}catch(_){}
+  medTone(true, MED.mode==="chakra"?CHAKRA_HZ[0]:528);
+  render(); MED.raf=requestAnimationFrame(medTick);
+}
+function medStop(finished){
+  var mins=MED.on?Math.round((performance.now()-MED.start)/60000):0;
+  MED.on=false; cancelAnimationFrame(MED.raf); medTone(false);
+  if(mins>=1){ S.medit.push({date:todayStr(),mins:mins,mode:MED.mode}); save(); }
+  ui.medDone=finished?mins:null;
+  if(document.getElementById("med-bubble")) render();
+}
+function medTick(now){
+  var b=document.getElementById("med-bubble");
+  if(!b||!MED.on){ if(MED.on) medStop(false); return; }
+  var el=(now-MED.start)/1000, total=MED.dur*60;
+  if(el>=total){ medStop(true); return; }
+  var pat=MED_PATTERNS[MED.mode].ph, cyc=pat.reduce(function(s,p){return s+p[1];},0), t=el%cyc, acc=0, ph=pat[0], into=0;
+  for(var i=0;i<pat.length;i++){ if(t<acc+pat[i][1]){ ph=pat[i]; into=(t-acc)/pat[i][1]; break; } acc+=pat[i][1]; }
+  var prev=pat[(pat.indexOf(ph)-1+pat.length)%pat.length];
+  var lvl = ph[2]===1? into : ph[2]===-1? 1-into : (prev[2]===1?1:0);
+  var sc=0.55+0.45*(0.5-0.5*Math.cos(Math.PI*lvl));
+  b.style.transform="scale("+sc.toFixed(3)+")";
+  var lab=document.getElementById("med-label"); if(lab) lab.textContent=ph[0];
+  var cnt=document.getElementById("med-count"); if(cnt) cnt.textContent=Math.ceil(ph[1]*(1-into));
+  var tm=document.getElementById("med-time"); if(tm){ var left=Math.ceil(total-el); tm.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0"); }
+  if(MED.mode==="chakra"){
+    var ci=Math.min(6,Math.floor(el/(total/7)));
+    if(ci!==MED.lastCh){
+      MED.lastCh=ci; var c=CHAKRAS[ci];
+      b.style.background="radial-gradient(circle at 35% 30%,"+c.c+"ee,"+c.c+"88 60%,"+c.c+"22)";
+      var cl=document.getElementById("med-chakra"); if(cl) cl.innerHTML='<b>'+c.n+'</b> · '+c.s+' · say <b>'+c.bija+'</b><div class="small" style="margin-top:4px">'+esc(c.a[dayIndex(c.a.length,ci)])+'</div>';
+      medTone(true,CHAKRA_HZ[ci]);
+    }
+  }
+  MED.raf=requestAnimationFrame(medTick);
+}
+function vBreathe(){
+  var t=todayStr(), wk=daysAgoStr(7), p=MED_PATTERNS[MED.mode];
+  var today=S.medit.filter(function(m){return m.date===t;}).reduce(function(s,m){return s+m.mins;},0);
+  var week=S.medit.filter(function(m){return m.date>=wk;}).reduce(function(s,m){return s+m.mins;},0);
+  var bubbleBg=MED.mode==="chakra"?"radial-gradient(circle at 35% 30%,#C0392Bee,#C0392B88 60%,#C0392B22)":"radial-gradient(circle at 35% 30%,#A996FFee,#5B3FE099 60%,#5B3FE022)";
+  return header("Breathe", "A calm space to slow down")+
+  '<div class="grid">'+
+   '<div class="card span-8 medcard"><div class="medstage">'+
+     '<div id="med-bubble" class="medbubble" style="background:'+bubbleBg+'"></div>'+
+     '<div class="medtext"><div id="med-label" class="medlabel">'+(MED.on?"":"Ready")+'</div><div id="med-count" class="mono medcount"></div></div>'+
+   '</div>'+
+   (MED.mode==="chakra"?'<div id="med-chakra" class="medchakra">'+(MED.on?'':'Seven stops, root to crown. A new color and tone at each one.')+'</div>':'')+
+   '<div class="row" style="justify-content:center;gap:10px;margin-top:6px">'+
+     (MED.on?'<span id="med-time" class="mono medtime"></span><button class="btn" data-a="med-stop">Stop</button>':'<button class="btn" data-a="med-start">Begin · '+MED.dur+' min</button>')+
+     '<button class="btn ghost sm" data-a="med-sound">'+(MED.sound?'🔈 Tone on':'🔇 Tone off')+'</button>'+
+   '</div>'+
+   (ui.medDone!=null&&!MED.on?'<div class="meddone">✨ Nice. '+(ui.medDone>=1?ui.medDone+' calm minute'+(ui.medDone===1?'':'s')+' logged.':'Come back anytime.')+'</div>':'')+
+   '</div>'+
+   '<div class="card span-4"><h2>Choose a practice</h2><div class="stack" style="gap:8px">'+
+     Object.keys(MED_PATTERNS).map(function(k){ var x=MED_PATTERNS[k]; return '<button class="medopt'+(MED.mode===k?' on':'')+'" data-a="med-mode" data-v="'+k+'"'+(MED.on?' disabled':'')+'><b>'+x.name+'</b><span>'+x.sub+'</span></button>'; }).join("")+
+   '</div><h2 style="margin-top:18px">Length</h2><div class="chips">'+[2,5,10,15].map(function(d){ return '<button class="chip'+(MED.dur===d?' on':'')+'" data-a="med-dur" data-v="'+d+'"'+(MED.on?' disabled':'')+'>'+d+' min</button>'; }).join("")+'</div>'+
+   '<div class="stats" style="margin-top:18px"><div class="stat"><b>'+today+'</b><span class="small muted">minutes today</span></div><div class="stat"><b>'+week+'</b><span class="small muted">this week</span></div></div>'+
+   '<div class="small muted" style="margin-top:12px">Tones follow the traditional solfeggio pairing (396 Hz at the root up to 963 Hz at the crown). Keep the volume low and use headphones if you like.</div></div>'+
+  '</div>';
+}
+VIEWS.breathe=vBreathe;
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-a]"); if(!el) return;
+  var a=el.dataset.a; if(a.indexOf("med-")!==0) return;
+  e.preventDefault();
+  if(a==="med-start"){ ui.medDone=null; medStart(); return; }
+  if(a==="med-stop"){ medStop(false); return; }
+  if(a==="med-mode"){ MED.mode=el.dataset.v; }
+  if(a==="med-dur"){ MED.dur=+el.dataset.v; }
+  if(a==="med-sound"){ MED.sound=!MED.sound; if(MED.on) medTone(MED.sound, MED.mode==="chakra"?CHAKRA_HZ[Math.max(0,MED.lastCh)]:528); }
+  render(); if(MED.on){ cancelAnimationFrame(MED.raf); MED.raf=requestAnimationFrame(medTick); }
+});
+/* calm minutes count toward the Self-care plant */
+var _gardenP3=gardenLevels;
+gardenLevels=function(){ var g=_gardenP3(), wk=daysAgoStr(7), m=S.medit.filter(function(x){return x.date>=wk;}).reduce(function(s,x){return s+x.mins;},0);
+  g.forEach(function(p){ if(p.k==="Self-care"&&m>0){ p.lv=Math.min(5,p.lv+(m>=20?2:1)); p.why+=", "+m+" calm minutes"; } }); return g; };
+
+/* ---------- Mind Space Wrapped ---------- */
+function wrapSlides(){
+  var now=new Date(), off=ui.recapOff||0, first=new Date(now.getFullYear(),now.getMonth()+off,1);
+  var mk=todayStr(first).slice(0,7), month=first.toLocaleDateString(undefined,{month:"long"}), name=(S.profile&&S.profile.name)||S.settings.name||"you";
+  var inM=function(d){ return (d||"").slice(0,7)===mk; };
+  var moods=S.moods.filter(function(m){return inM(m.date);});
+  var dist=[1,2,3,4,5].map(function(v){return moods.filter(function(m){return m.mood===v;}).length;});
+  var topV=dist.indexOf(Math.max.apply(null,dist))+1, topMood=MOODS[topV-1];
+  var wins=S.wins.filter(function(w){return inM(w.date);});
+  var apps=S.jobs.filter(function(j){return inM(j.date);}), ivs=apps.filter(function(j){return j.status==="interview"||j.status==="offer";});
+  var books=S.books.filter(function(b){return inM(b.finished);}), reading=S.books.filter(function(b){return b.status==="reading";})[0];
+  var habitTop=S.habits.map(function(h){ return [h,Object.keys(h.days||{}).filter(function(d){return inM(d)&&h.days[d];}).length]; }).sort(function(a,b){return b[1]-a[1];})[0];
+  var grat=S.gratitude.filter(function(g){return inM(g.date);});
+  var calm=S.medit.filter(function(m){return inM(m.date);}).reduce(function(s,m){return s+m.mins;},0);
+  var done=S.todos.filter(function(x){return x.done&&inM(x.doneAt||x.doneDate||"");}).length;
+  var tc=CHAKRAS[(first.getMonth()+3)%7];
+  var sl=[];
+  sl.push({bg:"#0E0E12",k:"MIND SPACE WRAPPED",big:month+",<br>wrapped.",sub:"A look back at your month, "+esc(name)+". Tap to continue."});
+  sl.push({bg:"#5B3FE0",k:"YOUR MOOD",big:moods.length?topMood.e+" "+topMood.label:"—",sub:moods.length?"You checked in "+moods.length+" time"+(moods.length===1?"":"s")+". "+topMood.label+" showed up most.":"No mood check-ins this month. Next month, try one tap each morning."});
+  sl.push({bg:"#FF7A59",k:"YOUR WINS",big:String(wins.length),sub:wins.length?"wins logged. Biggest energy: “"+esc(wins[wins.length-1].text)+"”":"wins logged. Small ones count too. Log them as they happen."});
+  sl.push({bg:"#1FA67A",k:"CAREER MOVES",big:String(apps.length),sub:"applications sent"+(ivs.length?", and "+ivs.length+" turned into interviews. 🔥":". Every one is a step forward.")});
+  sl.push({bg:"#2B8AD9",k:"GET IT DONE",big:String(done),sub:"to-dos checked off this month."});
+  sl.push({bg:"#E0A800",k:"READING",big:books.length?String(books.length):(reading?esc(reading.title):"—"),sub:books.length?"book"+(books.length===1?"":"s")+" finished: "+books.map(function(b){return esc(b.title);}).join(", "):(reading?"still turning pages":"Pick a book for next month?")});
+  if(habitTop&&habitTop[1]) sl.push({bg:"#0E0E12",k:"TOP HABIT",big:esc(habitTop[0].emoji||"✅")+" "+esc(habitTop[0].name),sub:"checked off on "+habitTop[1]+" day"+(habitTop[1]===1?"":"s")+"."});
+  sl.push({bg:"#A996FF",k:"GRATITUDE",big:String(grat.length),sub:grat.length?"things you were grateful for, like “"+esc(grat[Math.floor(grat.length/2)].text)+"”":"Try the evening wind-down for a gratitude habit."});
+  sl.push({bg:"#17162A",k:"CALM",big:calm+" min",sub:calm?"of breathing and stillness in Breathe.":"Try a 2-minute Breathe session next month."});
+  sl.push({bg:tc.c,k:"FOR NEXT MONTH · "+tc.n.toUpperCase()+" CHAKRA",big:"“"+esc(tc.a[0])+"”",sub:"Carry this into "+new Date(first.getFullYear(),first.getMonth()+1,1).toLocaleDateString(undefined,{month:"long"})+". ✨",small:true});
+  return sl;
+}
+function wrapOverlay(){
+  if(!ui.wrapOpen) return "";
+  var sl=wrapSlides(), i=Math.max(0,Math.min(sl.length-1,ui.wrapIdx||0)), s=sl[i];
+  var bars=sl.map(function(_,k){ return '<span class="wbar'+(k<i?' done':k===i?' on':'')+'"></span>'; }).join("");
+  var fg=lumOf(s.bg)>0.22?"#0E0E12":"#FFFFFF";
+  return '<div class="wrapov" style="background:'+s.bg+';color:'+fg+';--wfg:'+fg+'"><div class="wbars">'+bars+'</div>'+
+    '<button class="wclose" data-a="wrap-close" aria-label="Close">×</button>'+
+    '<button class="wtap wprev" data-a="wrap-prev" aria-label="Previous"></button><button class="wtap wnext" data-a="wrap-next" aria-label="Next"></button>'+
+    '<div class="wslide"><span class="mono wk">'+s.k+'</span><div class="wbig'+(s.small?' sm':'')+'">'+s.big+'</div><div class="wsub">'+s.sub+'</div></div>'+
+    '<div class="mono wfoot">'+(i+1)+' / '+sl.length+'</div></div>';
+}
+var _recapP3=VIEWS.recap;
+VIEWS.recap=function(){
+  var h=_recapP3(), btn='<button class="wrapbtn" data-a="wrap-open"><span class="mono">▶ PLAY</span><b>Your Mind Space Wrapped</b><span class="small">A swipe-through story of this month</span></button>';
+  var t0=h.indexOf('<div class="top">'), k=t0>=0? h.indexOf('</div></div></div>',t0) : -1;
+  h=k>=0? h.slice(0,k+18)+btn+h.slice(k+18) : btn+h;
+  return h+wrapOverlay();
+};
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-a]"); if(!el) return;
+  var a=el.dataset.a; if(a.indexOf("wrap-")!==0) return;
+  e.preventDefault();
+  var n=wrapSlides().length;
+  if(a==="wrap-open"){ ui.wrapOpen=true; ui.wrapIdx=0; }
+  if(a==="wrap-close"){ ui.wrapOpen=false; }
+  if(a==="wrap-next"){ if((ui.wrapIdx||0)>=n-1) ui.wrapOpen=false; else ui.wrapIdx=(ui.wrapIdx||0)+1; }
+  if(a==="wrap-prev"){ ui.wrapIdx=Math.max(0,(ui.wrapIdx||0)-1); }
+  render();
+});
+document.addEventListener("keydown",function(e){
+  if(!ui.wrapOpen) return;
+  if(e.key==="Escape"){ ui.wrapOpen=false; render(); }
+  else if(e.key==="ArrowRight"){ var n=wrapSlides().length; if((ui.wrapIdx||0)<n-1){ ui.wrapIdx=(ui.wrapIdx||0)+1; render(); } }
+  else if(e.key==="ArrowLeft"){ ui.wrapIdx=Math.max(0,(ui.wrapIdx||0)-1); render(); }
+});
 
 var LAST_VIEW="";
 function render(){
