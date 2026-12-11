@@ -3,6 +3,7 @@
 Public changelog for the Mind Space demo. Personal features from my private version aren't listed here.
 
 ## December 2026
+- **Mind Space 3.0, Phase 1: it's a real app now.** It moved out of a single page and into its own installable app (PWA) for iPhone, iPad, Mac and Windows, built with Next.js, deployed on Vercel, with a Supabase database. It has its own sign-in, row-level security so each person only sees their own data, private file storage, offline mode and a one-step data import. Next up: email and calendar sync, then AI features.
 - **Breathe**: guided breathing (box, 4-7-8, even breath) with an animated bubble and an optional soft tone; calm minutes grow your Self-care plant.
 - **Mind Space Wrapped**: a swipe-through story of your month (mood, wins, career, reading, habits, gratitude, calm minutes).
 - **Mind Space 2.0**: bold, modern tech look; five "rooms" (Today, Me, Grow, Home, Wellbeing); morning ritual, focus mode and evening wind-down; a growth garden; a talk-to-it command bar.
